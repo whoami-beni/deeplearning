@@ -125,4 +125,11 @@ A `12_visual_cnn_demo.ipynb` a meglévő GPU-kernellel futtatható. A `cnn_demo.
 
 A `04_training_and_evaluation.py` százalékjeles forrásból a `scripts/build_notebook.py` készít notebookot. A forrás szerkesztése önmagában nem frissíti a notebookot. Az építő új cellakimenetek nélküli fájlt állít elő, ezért a korábbi futások megőrzése külön karbantartási szempont. A `scripts/build_results_pdf.py` mentett mérésekből készíti a magyar PDF-összefoglalót.
 
-A környezetek, CUDA-binárisok, adathalmazok és nagy modellfájlok helyi futtatási állományok. A külső oktatási anyagok szerzői források; megosztásuk külön jogosultságtól függ. 
+A környezetek, CUDA-binárisok, adathalmazok és nagy modellfájlok helyi futtatási állományok. A külső oktatási anyagok szerzői források; megosztásuk külön jogosultságtól függ.
+
+## Tanulságok és észrevételek
+
+- **A jellemzővektor kialakítása számított a legtöbbet a páros összehasonlításokban.** A lineáris jellemzővektor átlagosan 3,60 százalékponttal javította a validációs mAP-ot a ReLU-s kontrollhoz képest. A hosszabb továbbtanítás mindhárom vizsgált seednél javított, átlagosan további 1,77 százalékponttal. [Kísérleti eredmények](13_final_test_evaluation.ipynb)
+- **A kisebb módosításokat érdemes azonos kezdőmodellből, több seeddel mérni.** Az enyhe augmentáció mindhárom páros futásban hozott némi javulást, átlagosan 0,11 százalékpontot. A BatchNorm rögzítése, a kisebb tanulási ráta és a 96×96-os bemenetre váltás a vizsgált beállításokban csökkentette a validációs mAP-ot. A PK-mintavétel és a triplet-veszteség rövid próbájában a kezdőmodell maradt a legjobb. [Kísérleti összehasonlítások](13_final_test_evaluation.ipynb)
+- **A kameraállás sokat változtathat ugyanannak a tárgynak a megjelenésén.** Az egyik tesztpéldában a gyalogátkelőt jelző tábla elé három másik tábla került, a valódi pár pedig csak a 7. lett. A képes rangsorban látszik, milyen típusú hibát fed el egy átlagos pontszám. [Képes tesztpéldák](13_final_test_evaluation.ipynb)
+- **Az objektumazonosító szerinti felosztás tette mérhetővé az általánosítást.** A teszthalmaz objektumai különböznek a tanítás és a modellválasztás során látott objektumoktól. A végső modellen az első találat 57,47%-ban volt helyes, az első ötből legalább az egyik 79,20%-ban egyezett. Ez a különbség megmutatja, milyen gyakran található meg a megfelelő objektum néhány jelölt átnézésével akkor is, ha az első tipp hibás. [Végső teszt](13_final_test_evaluation.ipynb)
