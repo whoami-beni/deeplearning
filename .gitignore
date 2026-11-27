@@ -11,3 +11,4 @@ tmp/
 *.h5
 *.keras
 *.pdf
+!/evaluation/combined_training/e4ea97debb89_first_longer_linear_study/seed_42/best_model.h5

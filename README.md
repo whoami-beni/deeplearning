@@ -109,10 +109,20 @@ A tanítási kapcsolók (`RUN_TRAINING`, `RUN_BN_TRAINING`, `RUN_LR_TRAINING`, `
 
 Ezek a próbák adatilleszkedést, rangsorolást, mintavételt, veszteségképleteket, véges gradienseket, mentést és újrafelhasználást ellenőriznek. A gradienspróbák nem alkalmaznak optimalizálólépést. A nulla epochos és mesterséges pontszámú próbák elkülönített működési tesztek.
 
+## Végső teszt a mentett modellel
+
+A repó tartalmazza a [végső Keras-modellt](evaluation/combined_training/e4ea97debb89_first_longer_linear_study/seed_42/best_model.h5) és a fejlődési diagramokhoz szükséges mérési összesítőket az `evaluation/` mappában.
+
+1. Helyezd el a Kaggle-adatokat a fenti `data/` útvonalon, és válaszd a fenti TensorFlow-környezet kernelét.
+2. Futtasd a `01_data_exploration.ipynb` celláit, hogy létrejöjjön a három felosztás az `outputs/milestone1/` mappában.
+3. Futtasd a [13_final_test_evaluation.ipynb](13_final_test_evaluation.ipynb) összes celláját a projekt gyökeréből. A notebook a mentett **seed 42** modellt tölti be, 64×64 RGB képekkel és 32-es köteggel. Újratanításra nincs szükség.
+
+A helyi teszten 1707 keresés volt kiértékelhető. Az első találat 981 esetben volt helyes (**57,47% Rank-1**), az első öt között 1352 esetben volt egyezés (**79,20% Rank-5**). A mAP **42,48%**. Húsz képhez nem volt másik kamerából származó igazolt pár. A notebook összeveti a validációs és teszteredményeket, és a korábbi kísérletek változásait is ábrázolja.
+
 ## Karbantartási források
 
 A `12_visual_cnn_demo.ipynb` a meglévő GPU-kernellel futtatható. A `cnn_demo.py` a mentett seed 42 modellből elkészíti az `outputs/cnn_demo/index.html` bemutatót, amely közvetlenül böngészőben is megnyitható. A felület öt találatot, helyes és hibás példákat, valamint két kép koszinuszhasonlóságát mutatja. Az egyezéscímke az adatbázisból származik, nem kalibrált bináris modelljóslat. Csak a validációs halmazt használja, nincs tanítás. A HTML a képek kicsinyített másolatait tartalmazza, ezért megosztásakor az adatforrás jogosultságai is számítanak.
 
 A `04_training_and_evaluation.py` százalékjeles forrásból a `scripts/build_notebook.py` készít notebookot. A forrás szerkesztése önmagában nem frissíti a notebookot. Az építő új cellakimenetek nélküli fájlt állít elő, ezért a korábbi futások megőrzése külön karbantartási szempont. A `scripts/build_results_pdf.py` mentett mérésekből készíti a magyar PDF-összefoglalót.
 
-A környezetek, CUDA-binárisok, adathalmazok és nagy modellfájlok helyi futtatási állományok. A külső oktatási anyagok szerzői források; megosztásuk külön jogosultságtól függ. A projekt publikálása és a végleges tesztkiértékelés külön lépés.
+A környezetek, CUDA-binárisok, adathalmazok és nagy modellfájlok helyi futtatási állományok. A külső oktatási anyagok szerzői források; megosztásuk külön jogosultságtól függ. 
