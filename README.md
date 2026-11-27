@@ -14,7 +14,7 @@ Az enyhe augmentáció kis, ismételhető javulást hozott. A lineáris embeddin
 
 | Fájl vagy mappa | Szerep |
 | --- | --- |
-| `mileston1.ipynb` | Adatfeltárás és objektumonként elkülönített felosztás |
+| `01_data_exploration.ipynb` | Adatfeltárás és objektumonként elkülönített felosztás |
 | `02_dataset_preparation.ipynb` | Felosztások és eredeti képméretek ellenőrzése |
 | `03_image_preprocessing.ipynb` | Képelőkészítés, első CNN és visszakeresési alapmérés |
 | `04_training_and_evaluation.ipynb` | Összefüggő tanítási és kiértékelési munkamenet |
@@ -50,7 +50,7 @@ data/urban-elements-re-id-challenge-2026/Urban2026/
     ...
 ```
 
-A rögzített felosztásokat az `outputs/milestone1/` CSV-i tárolják: 7811 tanítókép 760 azonosítóval, 1637 validációs kép 161 azonosítóval és 1727 helyi tesztkép 167 azonosítóval. Mindhárom a hivatalos címkézett tanítóadatból származik; az objektumazonosítók nem fedik egymást. Az azonosítók szöveges kezelése megőrzi a kezdő nullákat. Hiányzó felosztást a `mileston1.ipynb` állít elő 42-es seeddel.
+A rögzített felosztásokat az `outputs/milestone1/` CSV-i tárolják: 7811 tanítókép 760 azonosítóval, 1637 validációs kép 161 azonosítóval és 1727 helyi tesztkép 167 azonosítóval. Mindhárom a hivatalos címkézett tanítóadatból származik; az objektumazonosítók nem fedik egymást. Az azonosítók szöveges kezelése megőrzi a kezdő nullákat. Hiányzó felosztást a `01_data_exploration.ipynb` állít elő 42-es seeddel.
 
 A kategóriacímkék egy objektumon belül eltérhetnek. A leggyakoribb kategória a felosztás kiegyensúlyozását segíti; az eredeti címkék megmaradnak. A hivatalos, címkézetlen query/galéria adatok különböznek a helyi validációtól és teszttől.
 
