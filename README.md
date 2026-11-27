@@ -1,5 +1,7 @@
 # Városi objektumok azonosítása konvolúciós hálóval
 
+**Szerző: Biebel Benedek**
+
 A projekt ugyanannak a fizikai utcai objektumnak a képeit keresi vissza különböző kamerák felvételei közül. A kategória felismerése és az objektum azonosítása külön feladat: két azonos kategóriájú kép nem feltétlenül ugyanazt az objektumot mutatja.
 
 A kis CNN véletlen kezdősúlyokból tanul. Az osztályozási célfüggvény a tanítóobjektumokat különíti el; az ismeretlen objektumok visszakeresése a háló köztes jellemzővektorainak hasonlóságával történik. Előtanított súly és külső tanítóadat nem része az eljárásnak.
@@ -70,7 +72,7 @@ Az ellenőrzés tényleges GPU-s számítást, egy CNN-tanítási lépést és H
 
 A 4. notebook kezdeti beállítása 64×64 RGB bemenet, oldalarányt tartó fekete kitöltés, 32-es köteg, 42-es seed, Adam 0.001 tanulási ráta és legfeljebb 30 epoch. A korai leállítás türelme 8 epoch; a ráta 3 javulás nélküli epoch után feleződik. A figyelt mutató a maximalizált validációs mAP.
 
-A `regularized` háló 32/64/128 csatornás, 3×3-as konvolúciókat, ReLU előtti BN-t, He-inicializálást, két max-pooling réteget, globális átlagolást, 128 elemű ReLU-embeddinget, 0.3 dropoutot és 760 osztályos softmaxot használ. A `baseline` az eredeti architektúra. A történeti háromepochos és a hosszabb BN-futás eltérő kerete miatt összevetésük nem különíti el önmagában a BN hatását.
+A `regularized` háló 32/64/128 csatornás, 3×3-as konvolúciókat, ReLU előtti BN-t, varianciaskálázó inicializálást, két max-pooling réteget, globális átlagolást, 128 elemű ReLU-embeddinget, 0.3 dropoutot és 760 osztályos softmaxot használ. A `baseline` az eredeti architektúra. A történeti háromepochos és a hosszabb BN-futás eltérő kerete miatt összevetésük nem különíti el önmagában a BN hatását.
 
 A PIL egyszer készíti elő a képeket; a gyorsítótár `uint8` adatot tárol, a `tf.data` kötegenként skáláz `float32` típusra és előre betölt egy köteget. A gyorsítótár kulcsa a képsorrendet, fájlméretet, módosítási időt, felbontást és előkészítési verziót is követi. A GTX 1050-es mérések float32 műveleteket használnak.
 

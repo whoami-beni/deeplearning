@@ -93,7 +93,7 @@ LIGHT = colors.HexColor("#edf3f7")
 LINE = colors.HexColor("#dce5eb")
 c = canvas.Canvas(str(PDF), pagesize=A4)
 c.setTitle("CNN kísérletek és a legjobb eddigi megoldás")
-c.setAuthor("Urban Elements ReID projekt")
+c.setAuthor("Biebel Benedek")
 
 
 def para(text, y, size=9.3, leading=12.4, x=M, width=CW, color=INK, bold=False):
@@ -228,7 +228,7 @@ y = section("Az elkészítés rövid menete", y)
 steps = [
     ("1. Adatfelosztás", "7811 tanító, 1637 validációs és 1727 tesztkép. Ugyanaz a tárgy nem kerülhet két felosztásba."),
     ("2. Előfeldolgozás", "Képarányt tartó 64 x 64-es átméretezés, fekete kitöltés, pixelérték / 255. Az előkészített képeket cache-ben tároljuk."),
-    ("3. Konvolúciós alap", "32/64/128 szűrő, He-inicializálás, batch normalization és ReLU; két max pooling. A globális átlagolás kicsiben tartja a hálót. [E1, E3]"),
+    ("3. Konvolúciós alap", "32/64/128 szűrő, varianciaskálázó inicializálás, batch normalization és ReLU; két max pooling. A globális átlagolás kicsiben tartja a hálót. [E1, E3]"),
     ("4. Tanítás", "Softmax + keresztentrópia. A hibavisszaterjesztés gradienst számol, az Adam módosítja a súlyokat. A tanítási pontosság nem azonos a visszakeresés minőségével. [E2, E3]"),
     ("5. Bevált finomhangolás", "Az alaptanítás után kisebb tanulási rátát és lineáris jellemzővektort próbáltunk. A leghatékonyabb változatot tovább tanítottuk: Adam 0,0001, batch 32, dropout 0,3, enyhe fényerő/kontraszt-módosítás."),
     ("6. Ellenőrzés és mentés", "Legjobb validációs mAP mentése; legfeljebb 20 extra epoch, 5 javulás nélküli epoch után leállítás. Három seed, külön mentésekkel. A folytatás friss Adam-állapotból indul. [E3, E4]"),
@@ -328,7 +328,7 @@ y = table(["1 seed, 5 epoch / változat", "Legjobb új epoch", "Megtartott mAP"]
 y = para("A triplet-veszteség az azonos tárgyak vektorait közelíti, a különbözőkét távolítja. A mintavételt és a veszteséget külön kontrolláltuk; ugyanannak a fájlnak az ismétlése nem számít új pozitív párnak. Egyik új epoch sem múlta felül a 40,947%-os kezdőmentést, ezért mindenhol a <b>0. epoch</b> maradt a legjobb. Megerősítő tanítás nem indult. Ez a rövid próba nem cáfolja a módszer általános hasznát.", y, size=8.2, leading=10.5)
 y = section("Mit tartunk meg, és mi van még hátra", y)
 y = para("<b>A leghatékonyabb kipróbált háló három legjobb mentését tartjuk meg.</b> A 42/43/44-es seed mAP-ja 40,947 / 41,149 / 40,774%. A további próbák külön másolatból induljanak. A beállítások véglegesítése után az érintetlen teszthalmazon is mérni kell; enélkül nem állítunk végső általánosítási eredményt.", y, size=8.5, leading=10.8)
-y = para("<b>Előadáskapcsolat és források.</b> [E1] Konvolúciós hálók: konvolúció és pooling. [E2] Hibavisszaterjesztés: gradiens és súlymódosítás. [E3] Hatékony tanítás: skálázás, Adam, batch normalization és dropout. [E4] Konvolúciós hálók: augmentáció. Triplet-veszteség: Hermans és munkatársai, arXiv:1703.07737. A számok a tesztek és próbálkozások mentett eredményeiből származnak.", y, size=7.3, leading=9.1, color=MUTED)
+y = para("<b>Előadáskapcsolat és források.</b> [E1] Konvolúciós hálók: konvolúció és pooling. [E2] Hibavisszaterjesztés: gradiens és súlymódosítás. [E3] Hatékony tanítás: skálázás, Adam, batch normalization és dropout. [E4] Konvolúciós hálók: augmentáció. Triplet-veszteség: arXiv:1703.07737. A számok a tesztek és próbálkozások mentett eredményeiből származnak.", y, size=7.3, leading=9.1, color=MUTED)
 assert y > 43, ("page 3 overflow", y)
 c.save()
 
