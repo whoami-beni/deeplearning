@@ -1,0 +1,16 @@
+{
+  "name": "control",
+  "seed": 44,
+  "epochs": 10,
+  "initial_mAP": 0.35200362864017826,
+  "rank1": 0.4717916924984501,
+  "rank5": 0.7371357718536887,
+  "mAP": 0.3549727494717997,
+  "evaluated_queries": 1613,
+  "evaluated_identities": 149,
+  "skipped_queries": 24,
+  "zero_vectors": 0,
+  "best_epoch": 7,
+  "optimizer_steps": 2450,
+  "seconds": 61.99218810000002
+}

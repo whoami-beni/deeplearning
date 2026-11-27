@@ -1,0 +1,121 @@
+{
+  "pdf": "cnn_eredmenyek_roviden.pdf",
+  "source": "saved experiment CSV/JSON, not screenshot estimates",
+  "measurements": [
+    {
+      "path": "outputs\\automatic_experiments\\405db5833a26_first_automatic_study\\confirm_results.csv",
+      "sha256": "bacb86da23d7286e3cad051767ad1ee856996050d45a72166831f0648f911d73"
+    },
+    {
+      "path": "outputs\\automatic_experiments\\405db5833a26_first_automatic_study\\screen_results.csv",
+      "sha256": "f5dc890a0e515042e3e12d2153ac5cd97aea2efdcefbf420d2027c4440fb9aa4"
+    },
+    {
+      "path": "outputs\\combined_training\\e4ea97debb89_first_longer_linear_study\\continuation_comparison.csv",
+      "sha256": "7c37c000729bf3164f4ff00766103cb3cfd571225d9975d03427fae5d6983908"
+    },
+    {
+      "path": "outputs\\combined_training\\e4ea97debb89_first_longer_linear_study\\seed_42\\result.json",
+      "sha256": "34b45ebc2df4bbca6c5abb491e3b9e7fddc13e741806d23f9b86cc185ece55bb"
+    },
+    {
+      "path": "outputs\\combined_training\\e4ea97debb89_first_longer_linear_study\\seed_43\\result.json",
+      "sha256": "6a82df180a1bc4bdad33d03013eef4ad7afb2c6f23e0aea6d4d272d1d9415e12"
+    },
+    {
+      "path": "outputs\\combined_training\\e4ea97debb89_first_longer_linear_study\\seed_44\\result.json",
+      "sha256": "c6aa38caf4cbb380c36a92294f2fd8a40df6b8587de2f0f8db9273495c010790"
+    },
+    {
+      "path": "outputs\\error_analysis_and_repair\\315b0507ad88_first_error_repair_study\\all_queries_before.csv",
+      "sha256": "66ab1a8e2187f3dde0c83041f527a07c3b611441c23c5556fb1b048bdb282c3c"
+    },
+    {
+      "path": "outputs\\error_analysis_and_repair\\315b0507ad88_first_error_repair_study\\all_wrong_top1_before.csv",
+      "sha256": "d258002468fbebeeedf2d1b41057e664e610858285bf21402efe3d42eaa3efe7"
+    },
+    {
+      "path": "outputs\\error_analysis_and_repair\\315b0507ad88_first_error_repair_study\\screen\\seed_42\\pk_ce\\history.csv",
+      "sha256": "7d0a5db17889575c0b4e67b1882dc6f0ed8b418c11a3322dccf0987fdf07aad2"
+    },
+    {
+      "path": "outputs\\error_analysis_and_repair\\315b0507ad88_first_error_repair_study\\screen\\seed_42\\pk_triplet_01\\history.csv",
+      "sha256": "eff03a3540f394aebd3f3d07496f320588fdc123eb079db13744088370fe203d"
+    },
+    {
+      "path": "outputs\\error_analysis_and_repair\\315b0507ad88_first_error_repair_study\\screen\\seed_42\\pk_triplet_03\\history.csv",
+      "sha256": "44bb447b444e447079a9a20663f58d369de89db58badc3f8f8b070110d8785ca"
+    },
+    {
+      "path": "outputs\\error_analysis_and_repair\\315b0507ad88_first_error_repair_study\\screen\\seed_42\\shuffle_ce\\history.csv",
+      "sha256": "af57e6dc3264cf3239fc6a061855b4d6db1c085cbb5042841f0110f3399cb3b3"
+    },
+    {
+      "path": "outputs\\error_analysis_and_repair\\315b0507ad88_first_error_repair_study\\screen.csv",
+      "sha256": "467d2ba1d365bbcd6fb2284bebbfaeda62d3c576eba1316011be6748b06f3538"
+    },
+    {
+      "path": "outputs\\error_analysis_and_repair\\315b0507ad88_first_error_repair_study\\wrong_in_all_three_seeds.csv",
+      "sha256": "f719073409b04cda9875f7f747b6cb21702d86d75c29cbe6df6c3da4e054370f"
+    },
+    {
+      "path": "outputs\\milestone1\\validation.csv",
+      "sha256": "6ea422038dceb2e27f62e8a5e1115f7732df91ff9a9b68e760c68b57911c46fd"
+    },
+    {
+      "path": "outputs\\milestone2\\validation_metrics.csv",
+      "sha256": "83b1489f860685b4b496ac03656c96aaac579ccf6ae36c6c96bdefabcc0772f5"
+    },
+    {
+      "path": "outputs\\milestone2_improved\\regularized_5001d945cf8a\\validation_metrics.json",
+      "sha256": "2b4315a27cc54c69896b11fcaca75117d3574585a01a7ff7f2d2c2e6efc6b956"
+    },
+    {
+      "path": "outputs\\milestone2_improved\\regularized_5001d945cf8a\\verification_and_benchmark.json",
+      "sha256": "87db091f2c9801f9bfea00543494a6cd1602620785f81f1cd4c5b639b335326a"
+    },
+    {
+      "path": "outputs\\milestone5\\my_first_finetuning\\validation_metrics.json",
+      "sha256": "5ecd82951bfa6e8554b076578f4f702ee90eea377a69de366a77a52e54dd6554"
+    },
+    {
+      "path": "outputs\\milestone5\\reproducibility\\c93e4e428aeb_first_paired_study\\paired_differences.csv",
+      "sha256": "fbe723b1ea1f94e8913d7196e7ab1df4b03d064b2112c6fda16e1ad32161f18e"
+    },
+    {
+      "path": "outputs\\milestone5\\reproducibility\\c93e4e428aeb_first_paired_study\\same_seed_replay\\seed_42\\augmentation\\history.csv",
+      "sha256": "b56f91a195d437ed4cd9d7ee83a9c4e5eabf6203d8c076b9721680814c9c2c5f"
+    },
+    {
+      "path": "outputs\\milestone5\\reproducibility\\c93e4e428aeb_first_paired_study\\same_seed_replay\\seed_42\\control\\history.csv",
+      "sha256": "783ffb9f1292e4392a94e5873f6bc0e47153b1e0161c55144b81af3cb520cfb6"
+    },
+    {
+      "path": "outputs\\milestone5\\reproducibility\\c93e4e428aeb_first_paired_study\\seed_42\\augmentation\\history.csv",
+      "sha256": "6437f0f1dcfab373b5518a8123a7b41ff2669caa66af06df6e3446730e87ab37"
+    },
+    {
+      "path": "outputs\\milestone5\\reproducibility\\c93e4e428aeb_first_paired_study\\seed_42\\control\\history.csv",
+      "sha256": "33b03b560c4537e1ca4d00c196d08b089ff6f4c8545c27775efafc49744f2b8c"
+    },
+    {
+      "path": "outputs\\milestone5\\rgb_augmentation_trial_01\\experiment_comparison.csv",
+      "sha256": "e0a648fbfa22d93c1491bd6bf0d5d5e989384670f09b9628c0950c3debb7156e"
+    },
+    {
+      "path": "outputs\\milestone6\\fe5c3bd2b042_first_bn_study\\bn_comparison.csv",
+      "sha256": "6bda315ef6e0f48e0722d97aca26414db2412e53b4cd1cb0e49b6dafc0db2f3c"
+    },
+    {
+      "path": "outputs\\milestone7\\f6bfc64042af_first_lr_study\\lr_comparison.csv",
+      "sha256": "d8e55294d0de4c55e827a6c27f7b83eb67f310b2e8c65ef100c9ad54069de9ff"
+    },
+    {
+      "path": "outputs\\milestone8\\c2abd7d35987_first_resolution_study\\resolution_comparison.csv",
+      "sha256": "bb9e8bce72ef6c694dc9d48f01d37c9934728cff919c6782fd5a2651cd93bf72"
+    }
+  ],
+  "validation_mAP_mean_percent": 40.95646582552203,
+  "test_evaluated": false,
+  "training_performed": false
+}

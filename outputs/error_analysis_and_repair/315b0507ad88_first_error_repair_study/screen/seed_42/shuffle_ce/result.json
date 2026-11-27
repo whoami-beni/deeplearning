@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "name": "shuffle_ce",
+  "initial_mAP": 0.40947002496831364,
+  "rank1": 0.5474271543707377,
+  "rank5": 0.7867327960322381,
+  "mAP": 0.40947002496831364,
+  "evaluated_queries": 1613,
+  "evaluated_identities": 149,
+  "skipped_queries": 24,
+  "zero_vectors": 0,
+  "best_epoch": 0,
+  "epochs": 5,
+  "optimizer_steps": 1225,
+  "seconds": 36.7481584
+}

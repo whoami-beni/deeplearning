@@ -1,0 +1,16 @@
+{
+  "name": "embedding_tanh",
+  "seed": 43,
+  "epochs": 10,
+  "initial_mAP": 0.32796569722761765,
+  "rank1": 0.5114693118412895,
+  "rank5": 0.7644141351518909,
+  "mAP": 0.37991223302347715,
+  "evaluated_queries": 1613,
+  "evaluated_identities": 149,
+  "skipped_queries": 24,
+  "zero_vectors": 0,
+  "best_epoch": 10,
+  "optimizer_steps": 2450,
+  "seconds": 63.16298930000005
+}

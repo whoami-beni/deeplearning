@@ -1,0 +1,8 @@
+{
+  "baseline_sha256": "fcff6896ab8c34d3607e0748f64da21a213394a502f194b26e48eadf32a0edba",
+  "fixture": true,
+  "name": "control",
+  "spec": {},
+  "seed": 42,
+  "epochs": 0
+}

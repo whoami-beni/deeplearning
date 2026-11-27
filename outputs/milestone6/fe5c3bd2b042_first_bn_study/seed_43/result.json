@@ -1,0 +1,16 @@
+{
+  "seed": 43,
+  "variant": "augmentation_frozen_bn",
+  "rank1": 0.4643521388716677,
+  "rank5": 0.7346559206447613,
+  "mAP": 0.353885108054593,
+  "evaluated_queries": 1613,
+  "evaluated_identities": 149,
+  "skipped_queries": 24,
+  "zero_vectors": 0,
+  "initial_mAP": 0.35200362864017826,
+  "best_epoch": 8,
+  "epochs_completed": 10,
+  "optimizer_steps": 2450,
+  "training_seconds": 65.3756371
+}

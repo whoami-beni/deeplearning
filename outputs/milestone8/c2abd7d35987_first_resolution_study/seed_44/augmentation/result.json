@@ -1,0 +1,16 @@
+{
+  "seed": 44,
+  "variant": "augmentation",
+  "best_epoch": 10,
+  "initial_mAP": 0.32341147858232555,
+  "rank1": 0.46931184128952264,
+  "rank5": 0.7315561066336019,
+  "mAP": 0.35033560611136766,
+  "evaluated_queries": 1613,
+  "evaluated_identities": 149,
+  "skipped_queries": 24,
+  "zero_vectors": 0,
+  "training_seconds": 107.3885664,
+  "epochs_completed": 10,
+  "optimizer_steps": 2450
+}

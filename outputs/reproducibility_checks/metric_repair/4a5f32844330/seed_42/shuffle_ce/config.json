@@ -1,0 +1,17 @@
+{
+  "fixture": true,
+  "sources": {
+    "42": {
+      "sha256": "5755f2fb066d6ec0fae445e64cb44a5c5f90dd2af2c18b956d652b70a0d97a21",
+      "mAP": 1.0,
+      "epoch_offset": 30
+    }
+  },
+  "seed": 42,
+  "variant": "shuffle_ce",
+  "epochs": 0,
+  "spec": {
+    "sampling": "shuffle",
+    "triplet_weight": 0.0
+  }
+}

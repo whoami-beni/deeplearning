@@ -1,0 +1,5 @@
+seed,name,mAP,fixture
+42,shuffle_ce,0.4,True
+42,pk_ce,0.401,True
+42,pk_triplet_01,0.41,True
+42,pk_triplet_03,0.42,True

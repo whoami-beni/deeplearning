@@ -1,0 +1,1 @@
+Diagnostic run: automatic training-accuracy logging was inconsistent. Use lr_1e4_from_epoch30_checked for the final experiment; it uses explicit SparseCategoricalAccuracy and a direct-prediction metric check.

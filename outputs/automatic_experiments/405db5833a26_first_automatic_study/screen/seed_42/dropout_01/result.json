@@ -1,0 +1,16 @@
+{
+  "name": "dropout_01",
+  "seed": 42,
+  "epochs": 5,
+  "initial_mAP": 0.35200362864017826,
+  "rank1": 0.47303161810291383,
+  "rank5": 0.7272163670179789,
+  "mAP": 0.35213442456228844,
+  "evaluated_queries": 1613,
+  "evaluated_identities": 149,
+  "skipped_queries": 24,
+  "zero_vectors": 0,
+  "best_epoch": 5,
+  "optimizer_steps": 1225,
+  "seconds": 31.275867599999998
+}

@@ -1,0 +1,16 @@
+{
+  "baseline_sha256": "8f9b04208f66c5a227960f00abd0505ab82322b933a483bd438a5636221eae24",
+  "learning_rate": 0.0001,
+  "max_extra_epochs": 10,
+  "patience": 4,
+  "seed": 42,
+  "changed_architecture": false,
+  "changed_preprocessing": false,
+  "optimizer_restarted": true,
+  "test_used": false,
+  "split_hashes": {
+    "train": "f47e7046a861bc5331af0f3cb1105d2337885c8c4a1deffb62435d172d153322",
+    "validation": "6ea422038dceb2e27f62e8a5e1115f7732df91ff9a9b68e760c68b57911c46fd",
+    "test": "68999ea62b3893781825f3cee554ea859c957093396590183e63ed1cb087c4fd"
+  }
+}

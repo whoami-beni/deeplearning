@@ -1,0 +1,9 @@
+name,seed,mAP,fixture
+control,42,0.35,True
+dropout_01,42,0.351,True
+dropout_05,42,0.352,True
+smooth_005,42,0.353,True
+conv_leaky,42,0.34,True
+conv_swish,42,0.34,True
+embedding_linear,42,0.34,True
+embedding_tanh,42,0.34,True

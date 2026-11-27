@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "variant": "control",
+  "best_epoch": 0,
+  "initial_mAP": 0.35200362864017826,
+  "rank1": 0.47241165530068197,
+  "rank5": 0.7228766274023558,
+  "mAP": 0.35200362864017826,
+  "evaluated_queries": 1613,
+  "evaluated_identities": 149,
+  "skipped_queries": 24,
+  "zero_vectors": 0,
+  "training_seconds": 0.8489803000000009,
+  "epochs_completed": 0,
+  "optimizer_steps": 0
+}

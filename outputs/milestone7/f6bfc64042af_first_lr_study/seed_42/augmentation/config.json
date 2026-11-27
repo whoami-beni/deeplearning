@@ -1,0 +1,34 @@
+{
+  "baseline_sha256": "fcff6896ab8c34d3607e0748f64da21a213394a502f194b26e48eadf32a0edba",
+  "split_hashes": {
+    "train": "f47e7046a861bc5331af0f3cb1105d2337885c8c4a1deffb62435d172d153322",
+    "validation": "6ea422038dceb2e27f62e8a5e1115f7732df91ff9a9b68e760c68b57911c46fd",
+    "test": "68999ea62b3893781825f3cee554ea859c957093396590183e63ed1cb087c4fd"
+  },
+  "label_map_sha256": "6853f6b9bb535806ab45401b8a3bda707e949155b590deda8bf0ad1ae7786f66",
+  "cache_files": [
+    "images_1420db4b4753b8c7ff38.npy",
+    "images_65b9ca26d460f1eedb51.npy"
+  ],
+  "helper_sha256": "83333931384c74678599382972b5974be27a0794a0ccc6eeca26d026a3e3b0c5",
+  "retrieval_sha256": "e73a772a9e2047709f0ad96e17691a4f83941cb726498f9ad77c9df6a4eb3ece",
+  "tensorflow": "2.10.1",
+  "numpy": "1.23.5",
+  "gpu": "NVIDIA GeForce GTX 1050",
+  "learning_rate": 3e-05,
+  "extra_epochs": 10,
+  "batch_size": 32,
+  "deterministic_ops": true,
+  "loss": "one_hot_categorical_crossentropy",
+  "augmentation": {
+    "brightness": 0.05,
+    "contrast": [
+      0.9,
+      1.1
+    ]
+  },
+  "fixed_epoch_budget": true,
+  "test_used": false,
+  "seed": 42,
+  "augment": true
+}

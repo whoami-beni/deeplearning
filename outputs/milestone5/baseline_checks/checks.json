@@ -1,0 +1,11 @@
+{
+  "input_checks": "passed",
+  "label_mapping": "passed",
+  "split_hashes": "passed",
+  "repeatable_inference": "passed",
+  "inference_keeps_weights": "passed",
+  "save_reload": "passed",
+  "original_checkpoint_unchanged": "passed",
+  "training_started": false,
+  "baseline_sha256": "8f9b04208f66c5a227960f00abd0505ab82322b933a483bd438a5636221eae24"
+}

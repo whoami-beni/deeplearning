@@ -1,0 +1,16 @@
+{
+  "name": "embedding_linear",
+  "seed": 44,
+  "epochs": 10,
+  "initial_mAP": 0.32726065903078144,
+  "rank1": 0.523248605083695,
+  "rank5": 0.7681339119652821,
+  "mAP": 0.39132003942480037,
+  "evaluated_queries": 1613,
+  "evaluated_identities": 149,
+  "skipped_queries": 24,
+  "zero_vectors": 0,
+  "best_epoch": 10,
+  "optimizer_steps": 2450,
+  "seconds": 63.43354999999997
+}

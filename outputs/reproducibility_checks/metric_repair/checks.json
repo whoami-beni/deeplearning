@@ -1,0 +1,10 @@
+{
+  "pk_counts_unique_images_repeatability": "passed",
+  "hand_calculated_triplets_duplicate_mask_and_invalid_anchors": "passed",
+  "dataset_original_indices_labels_and_augmentation_alignment": "passed",
+  "compiled_joint_loss_gpu_graph_gradients_no_optimizer_updates": "passed",
+  "base_model_serialization": "passed",
+  "fallback_reload_safe_reuse_source_preservation": "passed",
+  "bounded_selection_with_sampler_only_control": "passed (synthetic fixture)",
+  "training_performed": false
+}

@@ -1,0 +1,82 @@
+{
+  "sources": {
+    "42": {
+      "sha256": "5755f2fb066d6ec0fae445e64cb44a5c5f90dd2af2c18b956d652b70a0d97a21",
+      "mAP": 0.40947002496831364,
+      "epoch_offset": 22
+    },
+    "43": {
+      "sha256": "8fdda2bdc5f200e101115d7477d5bba8a56e4a06d9d72c8dabb172096c727743",
+      "mAP": 0.4114874638343446,
+      "epoch_offset": 30
+    },
+    "44": {
+      "sha256": "f8aa788fc546e57a426b5f745c0b237c5b368feb0b229b6649371a9b96944e55",
+      "mAP": 0.40773648596300266,
+      "epoch_offset": 27
+    }
+  },
+  "split_hashes": {
+    "train": "f47e7046a861bc5331af0f3cb1105d2337885c8c4a1deffb62435d172d153322",
+    "validation": "6ea422038dceb2e27f62e8a5e1115f7732df91ff9a9b68e760c68b57911c46fd",
+    "test": "68999ea62b3893781825f3cee554ea859c957093396590183e63ed1cb087c4fd"
+  },
+  "label_map_sha256": "6853f6b9bb535806ab45401b8a3bda707e949155b590deda8bf0ad1ae7786f66",
+  "cache_files": [
+    "images_1420db4b4753b8c7ff38.npy",
+    "images_65b9ca26d460f1eedb51.npy"
+  ],
+  "tensorflow": "2.10.1",
+  "numpy": "1.23.5",
+  "gpu": "NVIDIA GeForce GTX 1050",
+  "learning_rate": 0.0001,
+  "batch_size": 32,
+  "augmentation": {
+    "brightness": 0.05,
+    "contrast": [
+      0.9,
+      1.1
+    ]
+  },
+  "P": 8,
+  "K": 4,
+  "triplet_margin": 0.2,
+  "triplet_distance": "normalized_squared_L2",
+  "variants": {
+    "shuffle_ce": {
+      "sampling": "shuffle",
+      "triplet_weight": 0.0
+    },
+    "pk_ce": {
+      "sampling": "pk",
+      "triplet_weight": 0.0
+    },
+    "pk_triplet_01": {
+      "sampling": "pk",
+      "triplet_weight": 0.1
+    },
+    "pk_triplet_03": {
+      "sampling": "pk",
+      "triplet_weight": 0.3
+    }
+  },
+  "screen_epochs": 5,
+  "screen_seed": 42,
+  "max_candidates": 2,
+  "minimum_gain_pp": 0.05,
+  "confirm_epochs": 10,
+  "confirm_seeds": [
+    42,
+    43,
+    44
+  ],
+  "confirm_consistent_gain_pp": 0.05,
+  "test_used": false,
+  "deterministic_ops": true,
+  "code_hashes": {
+    "metric_repair.py": "4a5f3284433077afe52339fe6921ccc3b227a2b57855896b0a2e7dd57e7b5e46",
+    "retrieval_errors.py": "cfa9df5a11453ffc3ae7599827fdbf148cefd6b2e00e60f595a8f830f489fd40",
+    "paired_repro.py": "83333931384c74678599382972b5974be27a0794a0ccc6eeca26d026a3e3b0c5",
+    "reid_utils.py": "e73a772a9e2047709f0ad96e17691a4f83941cb726498f9ad77c9df6a4eb3ece"
+  }
+}
