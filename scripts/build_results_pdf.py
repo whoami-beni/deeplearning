@@ -80,9 +80,10 @@ assert all(int(row["best_epoch"]) == 0 for row in repair)
 final_map = mean(long, "after_mAP")
 assert abs(final_map - 40.956) < .001
 
-pdfmetrics.registerFont(TTFont("ArialHU", "C:/Windows/Fonts/arial.ttf"))
-pdfmetrics.registerFont(TTFont("ArialHU-Bold", "C:/Windows/Fonts/arialbd.ttf"))
-pdfmetrics.registerFontFamily("ArialHU", normal="ArialHU", bold="ArialHU-Bold")
+FONT_DIR = ROOT / "assets" / "fonts" / "atkinson"
+pdfmetrics.registerFont(TTFont("Atkinson", str(FONT_DIR / "AtkinsonHyperlegible-Regular.ttf")))
+pdfmetrics.registerFont(TTFont("Atkinson-Bold", str(FONT_DIR / "AtkinsonHyperlegible-Bold.ttf")))
+pdfmetrics.registerFontFamily("Atkinson", normal="Atkinson", bold="Atkinson-Bold")
 W, H = A4
 M, CW = 36, A4[0] - 72
 INK = colors.HexColor("#192d3c")
@@ -96,8 +97,8 @@ c.setTitle("CNN kísérletek és a legjobb eddigi megoldás")
 c.setAuthor("Biebel Benedek")
 
 
-def para(text, y, size=9.3, leading=12.4, x=M, width=CW, color=INK, bold=False):
-    style = ParagraphStyle("p", fontName="ArialHU-Bold" if bold else "ArialHU",
+def para(text, y, size=10, leading=13.5, x=M, width=CW, color=INK, bold=False):
+    style = ParagraphStyle("p", fontName="Atkinson-Bold" if bold else "Atkinson",
                            fontSize=size, leading=leading, textColor=color)
     p = Paragraph(text, style)
     _, height = p.wrap(width, H)
@@ -112,23 +113,23 @@ def section(text, y):
 def heading(number, title, sub):
     c.setFillColor(BLUE)
     c.rect(M, H - 39, 24, 4, fill=1, stroke=0)
-    c.setFont("ArialHU-Bold", 21)
+    c.setFont("Atkinson-Bold", 21)
     c.setFillColor(INK)
     c.drawString(M, H - 68, title)
-    c.setFont("ArialHU", 9)
+    c.setFont("Atkinson", 9)
     c.setFillColor(MUTED)
     c.drawString(M, H - 86, sub)
     c.setStrokeColor(LINE)
     c.line(M, 35, W-M, 35)
-    c.setFont("ArialHU", 8)
+    c.setFont("Atkinson", 8)
     c.drawString(M, 23, "Urban Elements ReID | mérési összefoglaló | 2026. november 7.")
     c.drawRightString(W-M, 23, f"{number} / 3")
     return H - 104
 
 
-def table(headers, data, widths, y, size=8.1, padding=3.5):
-    normal = ParagraphStyle("t", fontName="ArialHU", fontSize=size, leading=size+2, textColor=INK)
-    head = ParagraphStyle("h", parent=normal, fontName="ArialHU-Bold", textColor=colors.white)
+def table(headers, data, widths, y, size=9, padding=3.5):
+    normal = ParagraphStyle("t", fontName="Atkinson", fontSize=size, leading=size+2, textColor=INK)
+    head = ParagraphStyle("h", parent=normal, fontName="Atkinson-Bold", textColor=colors.white)
     body = [[Paragraph(escape(str(v)), head) for v in headers]]
     body += [[Paragraph(escape(str(v)), normal) for v in row] for row in data]
     t = Table(body, colWidths=widths, hAlign="LEFT")
@@ -151,7 +152,7 @@ def box(x, y, w, h, text, size=9):
     c.setFillColor(LIGHT)
     c.setStrokeColor(LINE)
     c.roundRect(x, y, w, h, 5, fill=1, stroke=1)
-    p = Paragraph(text, ParagraphStyle("box", fontName="ArialHU", fontSize=size,
+    p = Paragraph(text, ParagraphStyle("box", fontName="Atkinson", fontSize=size,
                                       leading=size+2, alignment=TA_CENTER, textColor=INK))
     _, height = p.wrap(w-8, h)
     p.drawOn(c, x+4, y+(h-height)/2)
@@ -192,7 +193,7 @@ def evolution(y):
     left, bw = M+155, CW-205
     for index, (label, value) in enumerate(data):
         yy = y-index*18
-        c.setFont("ArialHU", 8.3)
+        c.setFont("Atkinson", 8.3)
         c.setFillColor(INK)
         c.drawString(M, yy, label)
         c.setFillColor(GREEN if index == 3 else BLUE)
@@ -214,10 +215,10 @@ for i, (value, label) in enumerate(stats):
     c.setFillColor(LIGHT)
     c.roundRect(xx, y-47, card_w, 43, 5, fill=1, stroke=0)
     c.setFillColor(GREEN if i == 0 else INK)
-    c.setFont("ArialHU-Bold", 20)
+    c.setFont("Atkinson-Bold", 20)
     c.drawString(xx+10, y-26, value)
     c.setFillColor(MUTED)
-    c.setFont("ArialHU", 8)
+    c.setFont("Atkinson", 8)
     c.drawString(xx+10, y-39, label)
 y -= 55
 y = para("Az átlag három külön modellé (seed 42, 43, 44), nem egy összeolvasztott hálóé. A mAP a helyes találatok teljes rangsorát értékeli; a Rank-1 azt, hogy rögtön az első találat helyes-e. <b>A teszthalmazon még nem mértünk.</b>", y, size=8.6, leading=11)
@@ -239,8 +240,8 @@ y = section("A fejlődés fő állomásai", y)
 y = evolution(y-1)
 y = para("A fenti történeti állomások tanítási hossza és felépítése is eltér: a teljes növekedés nem tulajdonítható egyetlen módosításnak. Környezet: Python 3.9.5, TensorFlow 2.10.1, GTX 1050.", y, size=7.7, leading=9.5, color=MUTED)
 y = section("Fogalmak röviden", y-3)
-y = para("<b>Epoch:</b> egy tanítási kör; hagyományos keverésnél az egész tanítóhalmaz bejárása. <b>Seed:</b> a véletlen folyamatok kezdőbeállítása. <b>Augmentáció:</b> módosított tanítóképek, változatlan objektumazonosítóval.", y, size=8.5, leading=10.8)
-y = para("<b>BN:</b> a réteg értékeinek normalizálása, tanításkor az adag statisztikáival. <b>Dropout:</b> tanításkor egyes értékek véletlen nullázása. <b>Jellemzővektor:</b> a képet leíró tanult számsor, amellyel a képeket összehasonlítjuk.", y, size=8.5, leading=10.8)
+y = para("<b>Epoch:</b> egy tanítási kör; hagyományos keverésnél az egész tanítóhalmaz bejárása. <b>Seed:</b> a véletlen folyamatok kezdőbeállítása. <b>Augmentáció:</b> módosított tanítóképek, változatlan objektumazonosítóval.", y, size=9.4, leading=12.5)
+y = para("<b>BN:</b> a réteg értékeinek normalizálása, tanításkor az adag statisztikáival. <b>Dropout:</b> tanításkor egyes értékek véletlen nullázása. <b>Jellemzővektor:</b> a képet leíró tanult számsor, amellyel a képeket összehasonlítjuk.", y, size=9.4, leading=12.5)
 assert y > 43, ("page 1 overflow", y)
 c.showPage()
 
@@ -249,7 +250,7 @@ y = heading(2, "Kísérletek és eredmények", "Minden érték helyi validáció
 y = para(f"<b>Első alap:</b> 3 epoch: {f(float(old['mAP'])*100)}%. BN-es, hosszabb alap: {f(bn_start['mAP']*100)}%. Első finomhangolás: {f(first_ft['mAP']*100)}%. A BN-es alap tanítása 30 epochig futott; ez nem az eredeti 3 epochos hálóval azonos keretű összevetés.", y, size=8.7, leading=11.2)
 y = section("Rövid automatikus előszűrés", y)
 y = para("Mindegyik: 1 seed, 5 epoch, közös kezdősúlyok, augmentáció. Az aktivációcsere megváltoztathatja a kezdő mAP-t. Ez finomhangolási próba, nem nulláról tanított aktivációk általános rangsora.", y, size=8.3, leading=10.5)
-y = para("Az aktiváció a réteg kimenetét alakítja át. A label smoothing a tanítási célcímkét lágyítja, hogy a helyes osztályhoz ne pontosan 1-es célértéket kérjünk.", y, size=8.1, leading=10.2)
+y = para("Az aktiváció a réteg kimenetét alakítja át. A label smoothing a tanítási célcímkét lágyítja, hogy a helyes osztályhoz ne pontosan 1-es célértéket kérjünk.", y, size=9, leading=10.2)
 screen_names = {"control": ("Kontroll: ReLU-s vektor", "Összehasonlítási alap"),
                 "dropout_01": ("Dropout 0,1", "Nem javított a rövid próbában"),
                 "dropout_05": ("Dropout 0,5", "Ígéretes; nem került a két továbbjutó közé"),
@@ -279,10 +280,10 @@ y = table(["Próba (3 seed)", "mAP (%)", "Eltérés", "Döntés"],
           [166, 61, 57, CW-284], y)
 y = para("Az első hat sor 10 epochos összevetés. Az augmentáció kontrollja az augmentáció nélküli 35,477%; a következő öt sor kontrollja az augmentációs 35,587%. Az utolsó sor a már lineáris 39,191%-os mentések folytatása, eltérő hosszabb kerettel.", y, size=7.9, leading=10)
 y = section("További próbák és működési ellenőrzések", y)
-y = para("<b>Sobel-élek:</b> az RGB mellé negyedik csatorna került. Egy előpróbában 35,275% lett, a kontroll 35,277%-a mellett; előnyt nem mutatott. Az első augmentációs előpróba 35,376%-ot adott, utána következett a fenti páros mérés.", y, size=8.5, leading=10.8)
-y = para("<b>Reprodukció:</b> azonos seedű újrafuttatás egyezett a megadott tűrésen belül. Ellenőriztük az adat/címke sorrendet, az elkülönített objektumokat, a gradienseket, a mentés/visszatöltést és a korábbi súlyok megőrzését. A rögzített BN és a 96-os súlyátvitel technikai tesztje is sikerült; ettől még a tanításuk nem lett jobb.", y, size=8.5, leading=10.8)
+y = para("<b>Sobel-élek:</b> az RGB mellé negyedik csatorna került. Egy előpróbában 35,275% lett, a kontroll 35,277%-a mellett; előnyt nem mutatott. Az első augmentációs előpróba 35,376%-ot adott, utána következett a fenti páros mérés.", y, size=9.4, leading=12.5)
+y = para("<b>Reprodukció:</b> azonos seedű újrafuttatás egyezett a megadott tűrésen belül. Ellenőriztük az adat/címke sorrendet, az elkülönített objektumokat, a gradienseket, a mentés/visszatöltést és a korábbi súlyok megőrzését. A rögzített BN és a 96-os súlyátvitel technikai tesztje is sikerült; ettől még a tanításuk nem lett jobb.", y, size=9.4, leading=12.5)
 bench = benchmark["input_only_benchmark"]
-y = para(f"<b>Adatbetöltés:</b> 512 kép előkészítése meleg cache mellett {f(bench[0]['median_seconds'],3)} s helyett {f(bench[1]['median_seconds'],3)} s volt uint8-cache + skálázással. Ez csak a bemeneti előkészítés ideje, nem a teljes tanítás gyorsulása.", y, size=8.5, leading=10.8)
+y = para(f"<b>Adatbetöltés:</b> 512 kép előkészítése meleg cache mellett {f(bench[0]['median_seconds'],3)} s helyett {f(bench[1]['median_seconds'],3)} s volt uint8-cache + skálázással. Ez csak a bemeneti előkészítés ideje, nem a teljes tanítás gyorsulása.", y, size=9.4, leading=12.5)
 assert y > 43, ("page 2 overflow", y)
 c.showPage()
 
@@ -295,7 +296,7 @@ for row in queries:
 y = section("Hol maradt a legtöbb nehézség", y)
 category_rows = [(name, f(st.mean(values), 2)+"%") for name, values in groups.items()]
 y = table(["Kategória", "Átlagos mAP, 3 seed"], category_rows, [CW-180,180], y, size=8.6)
-y = para("A példákon hasonló tárgyak, sötét képek és erősen eltérő nézetek látszanak. Ez hibafeltáró megfigyelés, nem bizonyított ok. A hibás találat nem jelent automatikusan rossz adatcímkét; nem töröltünk vagy címkéztünk át képeket.", y, size=8.5, leading=10.8)
+y = para("A példákon hasonló tárgyak, sötét képek és erősen eltérő nézetek látszanak. Ez hibafeltáró megfigyelés, nem bizonyított ok. A hibás találat nem jelent automatikusan rossz adatcímkét; nem töröltünk vagy címkéztünk át képeket.", y, size=9.4, leading=12.5)
 
 validation = rows("outputs/milestone1/validation.csv")
 data_dir = ROOT / "data/urban-elements-re-id-challenge-2026/Urban2026"
@@ -306,7 +307,7 @@ labels = ["Keresett kép", "Hibás első találat", "Helyes tárgy más nézetb�
 image_w, image_h, gap = (CW-20)/3, 82, 10
 for i, (index, label) in enumerate(zip(indices, labels)):
     xx = M+i*(image_w+gap)
-    c.setFont("ArialHU-Bold", 8.4)
+    c.setFont("Atkinson-Bold", 8.4)
     c.setFillColor(INK)
     c.drawCentredString(xx+image_w/2, y-8, label)
     c.setFillColor(colors.black)
@@ -324,11 +325,11 @@ for row in repair:
     repair_rows.append((repair_names[row["name"]], f(max(float(r["val_map"]) for r in history)*100),
                         f(float(row["mAP"])*100)))
 y = table(["1 seed, 5 epoch / változat", "Legjobb új epoch", "Megtartott mAP"],
-          repair_rows, [CW-172,86,86], y, size=8.1)
-y = para("A triplet-veszteség az azonos tárgyak vektorait közelíti, a különbözőkét távolítja. A mintavételt és a veszteséget külön kontrolláltuk; ugyanannak a fájlnak az ismétlése nem számít új pozitív párnak. Egyik új epoch sem múlta felül a 40,947%-os kezdőmentést, ezért mindenhol a <b>0. epoch</b> maradt a legjobb. Megerősítő tanítás nem indult. Ez a rövid próba nem cáfolja a módszer általános hasznát.", y, size=8.2, leading=10.5)
+          repair_rows, [CW-172,86,86], y, size=9)
+y = para("A triplet-veszteség az azonos tárgyak vektorait közelíti, a különbözőkét távolítja. A mintavételt és a veszteséget külön kontrolláltuk; ugyanannak a fájlnak az ismétlése nem számít új pozitív párnak. Egyik új epoch sem múlta felül a 40,947%-os kezdőmentést, ezért mindenhol a <b>0. epoch</b> maradt a legjobb. Megerősítő tanítás nem indult. Ez a rövid próba nem cáfolja a módszer általános hasznát.", y, size=9.2, leading=12.3)
 y = section("Mit tartunk meg, és mi van még hátra", y)
-y = para("<b>A leghatékonyabb kipróbált háló három legjobb mentését tartjuk meg.</b> A 42/43/44-es seed mAP-ja 40,947 / 41,149 / 40,774%. A további próbák külön másolatból induljanak. A beállítások véglegesítése után az érintetlen teszthalmazon is mérni kell; enélkül nem állítunk végső általánosítási eredményt.", y, size=8.5, leading=10.8)
-y = para("<b>Előadáskapcsolat és források.</b> [E1] Konvolúciós hálók: konvolúció és pooling. [E2] Hibavisszaterjesztés: gradiens és súlymódosítás. [E3] Hatékony tanítás: skálázás, Adam, batch normalization és dropout. [E4] Konvolúciós hálók: augmentáció. Triplet-veszteség: arXiv:1703.07737. A számok a tesztek és próbálkozások mentett eredményeiből származnak.", y, size=7.3, leading=9.1, color=MUTED)
+y = para("<b>A leghatékonyabb kipróbált háló három legjobb mentését tartjuk meg.</b> A 42/43/44-es seed mAP-ja 40,947 / 41,149 / 40,774%. A további próbák külön másolatból induljanak. A beállítások véglegesítése után az érintetlen teszthalmazon is mérni kell; enélkül nem állítunk végső általánosítási eredményt.", y, size=9.4, leading=12.5)
+y = para("<b>Előadáskapcsolat és források.</b> [E1] Konvolúciós hálók: konvolúció és pooling. [E2] Hibavisszaterjesztés: gradiens és súlymódosítás. [E3] Hatékony tanítás: skálázás, Adam, batch normalization és dropout. [E4] Konvolúciós hálók: augmentáció. Triplet-veszteség: arXiv:1703.07737. A számok a tesztek és próbálkozások mentett eredményeiből származnak.", y, size=8.3, leading=11.1, color=MUTED)
 assert y > 43, ("page 3 overflow", y)
 c.save()
 
