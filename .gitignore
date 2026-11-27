@@ -1,0 +1,17 @@
+# Local Python/CUDA environments and downloaded tools
+.venv*/
+.cuda-runtime/
+.tools/
+__pycache__/
+.ipynb_checkpoints/
+tmp/
+
+# Dataset and regenerated image cache
+data/
+outputs/image_cache/
+
+# Large model artifacts; keep manifests, metrics and configurations reviewable
+*.h5
+*.keras
+outputs/**/validation_features.npy
+outputs/gpu_setup/gpu_smoke_model.h5
