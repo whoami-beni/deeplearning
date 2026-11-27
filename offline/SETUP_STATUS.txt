@@ -1,4 +1,0 @@
-Korábbi sikeres ellenőrzés: a helyi képelőkészítő notebook összes kódcellája lefutott.
-TensorFlow 2.15.1 mellett a helyi CNN előrecsatolása sikerült.
-A CPU-s notebookkörnyezet Pythonja: .venv-offline/Scripts/python.exe.
-A helyi képelőkészítés nem használ hálózati letöltést.

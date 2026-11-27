@@ -1,5 +1,0 @@
-query_index,imageName,object_id,category,cameraID,rank1,rank5,average_precision
-0,a,A,unknown,1,True,True,1.0
-1,b,A,unknown,2,True,True,1.0
-2,c,B,unknown,1,True,True,1.0
-3,d,B,unknown,2,True,True,1.0

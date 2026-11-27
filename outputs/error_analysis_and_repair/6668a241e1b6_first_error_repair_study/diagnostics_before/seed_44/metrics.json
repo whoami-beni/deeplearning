@@ -1,9 +1,0 @@
-{
-  "rank1": 0.541847489150651,
-  "rank5": 0.7885926844389337,
-  "mAP": 0.40773648596300266,
-  "evaluated_queries": 1613,
-  "evaluated_identities": 149,
-  "skipped_queries": 24,
-  "zero_vectors": 0
-}
