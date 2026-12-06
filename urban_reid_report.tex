@@ -1,0 +1,114 @@
+\documentclass[journal,a4paper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault]{atkinson}
+\usepackage{amsmath}
+\usepackage[pdfauthor={Biebel Benedek}]{hyperref}
+\hypersetup{hidelinks}
+
+\title{Urban Object Re-Identification with a Small CNN\\
+\large Városi objektumok újraazonosítása kis konvolúciós hálóval}
+\author{Biebel Benedek}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We built a small convolutional neural network to find the same street object in images from different cameras. We used the labeled part of URVAM-ReID2026 and split it by object identity into training, validation, and test sets. The network learned to classify the training objects. For search, it used a 128-dimensional feature vector and ranked images by cosine similarity. A linear feature layer and longer training improved validation results. On the held-out test set, the first result was correct in 57.47\% of eligible searches, and the first five included a correct match in 79.20\%. Mean average precision was 42.48\%. We show both a correct match and one type of error.
+\end{abstract}
+
+\noindent\textbf{Kivonat.} Egy kis konvolúciós hálóval kerestük meg ugyanazt az utcai tárgyat különböző kamerák képein. Az URVAM-ReID2026 címkézett képeit tárgyazonosító szerint osztottuk tanító-, validációs és teszthalmazra. A háló a tanítás során a tanítóhalmaz tárgyait különböztette meg. Kereséskor minden képet egy 128 elemű vektorral írtunk le, és koszinuszhasonlóság alapján rendeztük a jelölteket. A lineáris jellemzőréteg és a hosszabb tanítás javította a validációs eredményt. A külön teszthalmazon az első találat az értékelhető keresések 57,47\%-ában volt helyes. Az első öt találat között 79,20\%-ban volt egyezés, az átlagos pontosság, vagyis a mAP pedig 42,48\% lett. A képes példák megmutatják, hogyan találja meg a modell ugyanazt a kukát, illetve hogyan téveszthet össze két különböző közlekedési táblát.
+
+\section{Introduction and Related Work}
+The goal is to find the same physical object in another camera view. Two bins can look alike and still be different objects. Earlier work studied urban re-identification \cite{urban24}. We used the 2026 dataset, which also includes traffic signs \cite{urban26}. Person re-identification benchmarks use a similar ranking setup \cite{zheng}. Prior work shows how global features and training choices can improve a simple baseline \cite{luo}. Triplet loss is another way to learn features for matching \cite{hermans}.
+
+Convolutional networks learn useful image features directly from pixels \cite{lecun,vgg}. We used a small CNN and trained it from scratch on a GTX 1050 so we could compare several changes with the same local evaluation setup.
+
+\section{Data and Method}
+\subsection{Data and preprocessing}
+We split the labeled images by object identity. Table~\ref{tab:split} shows the split sizes. No object identity appears in two splits. We resized each RGB image to fit inside a \(64\times64\) square, added black padding, and scaled pixel values to \([0,1]\). We used the same input processing for training and evaluation.
+
+\begin{table}[!t]
+\caption{Local data split}
+\label{tab:split}
+\centering
+\begin{tabular}{lrr}
+\hline
+Split & Images & Object identities \\
+\hline
+Training   & 7811 & 760 \\
+Validation & 1637 & 161 \\
+Test       & 1727 & 167 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Network and training}
+The CNN has three \(3\times3\) convolution layers with 32, 64, and 128 filters. We used variance scaling \cite{he}, batch normalization \cite{ioffe}, and ReLU in these layers. Two max-pooling layers reduce spatial size. Global average pooling \cite{lin} feeds a linear layer with 128 outputs. During training, dropout with rate 0.3 \cite{dropout} is applied before a 760-class softmax head.
+
+We trained with cross-entropy and Adam \cite{adam}, using batches of 32. The main training stage started at a learning rate of \(10^{-3}\) and ran for up to 30 epochs. The selected continuation used mild brightness and contrast changes and Adam at \(10^{-4}\). It ran for up to 20 extra epochs, with early stopping after five epochs without better validation mAP. We repeated the continuation with seeds 42, 43, and 44. The seed 42 checkpoint was saved at extra epoch 12. At that epoch, training cross-entropy was 1.95 and training identity accuracy was 45.37\%.
+
+\subsection{Retrieval and metrics}
+For search, we use the 128 values before the classifier. We normalize the vector to unit length and rank images from other cameras by cosine similarity. A match is an image of the same object from a different camera. A query needs at least one such image to be scored. Rank-1 and Rank-5 give the share of scored queries with a match in the first result or the first five results. Mean average precision (mAP) measures where all correct matches appear in the ranking.
+
+We used validation for model choice and the frozen seed 42 model for the final local test. The classifier learns the training identities, while the validation and test scores measure retrieval for unseen identities. The final notebook checks the split files, runs inference, and shows the results.
+
+\section{Results and Error Analysis}
+\subsection{Development on validation data}
+Table~\ref{tab:development} shows the main steps. The first two rows differ in both architecture and training length. In matched runs, the linear feature layer improved mAP by 3.60 percentage points over the ReLU control. Mild augmentation added 0.11 points on average. Longer training added 1.77 points across three seeds. Freezing batch normalization, lowering the learning rate to \(3\times10^{-5}\), and increasing input size to \(96\times96\) gave lower validation scores in the tested runs. The short triplet-loss runs did not beat the starting checkpoint.
+
+\begin{table}[!t]
+\caption{Main development steps on the validation set}
+\label{tab:development}
+\centering
+\begin{tabular}{lr}
+\hline
+Model stage & mAP (\%) \\
+\hline
+First CNN, 3 epochs & 19.25 \\
+CNN with batch normalization, 30 epochs & 34.53 \\
+First fine-tuning & 35.20 \\
+Linear features, mean of three seeds & 39.19 \\
+Longer training, mean of three seeds & 40.96 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Held-out test}
+The test yielded 1707 valid queries. We skipped 20 images with no match from another camera in the test gallery. Rank-1 was correct for 981 queries and Rank-5 for 1352. Table~\ref{tab:final} compares validation and test for the same checkpoint. These scores come from the local split. Kaggle uses its own query and gallery files.
+
+\begin{table}[!t]
+\caption{Final seed 42 checkpoint, local results}
+\label{tab:final}
+\centering
+\begin{tabular}{lrr}
+\hline
+Metric & Validation (\%) & Test (\%) \\
+\hline
+mAP & 40.95 & 42.48 \\
+Rank-1 & 54.74 & 57.47 \\
+Rank-5 & 78.67 & 79.20 \\
+\hline
+\end{tabular}
+\end{table}
+
+The notebook shows a bin retrieved at rank 1. In another query, the correct pedestrian crossing sign was at rank 7 and the first three results showed different signs. The same object can look different from another camera, and similar objects can look close in the model's feature space.
+
+\section{Conclusion and Future Work}
+A small CNN can retrieve many unseen objects across cameras. The linear feature layer gave the largest gain among the matched changes we tested. The gap between Rank-1 and Rank-5 shows how often a match can still be found by checking more than one result. A next step is to compare a stronger backbone under the same validation protocol and inspect errors by camera and object category.
+
+\begin{thebibliography}{00}
+\bibitem{urban24} “Long-term geo-positioned re-identification dataset of urban elements,” in \emph{Proc. IEEE ICIP}, 2024, pp. 124--130, doi: 10.1109/ICIP51287.2024.10647759.
+\bibitem{urban26} \emph{URVAM-ReID2026}, version 1.0, Zenodo, 2026, doi: 10.5281/zenodo.18875004.
+\bibitem{zheng} “Scalable person re-identification: A benchmark,” in \emph{Proc. IEEE ICCV}, 2015, pp. 1116--1124.
+\bibitem{luo} “Bag of tricks and a strong baseline for deep person re-identification,” arXiv:1903.07071, 2019.
+\bibitem{hermans} “In defense of the triplet loss for person re-identification,” arXiv:1703.07737, 2017.
+\bibitem{lecun} “Gradient-based learning applied to document recognition,” \emph{Proc. IEEE}, vol. 86, no. 11, pp. 2278--2324, 1998.
+\bibitem{vgg} “Very deep convolutional networks for large-scale image recognition,” arXiv:1409.1556, 2014.
+\bibitem{he} “Delving deep into rectifiers: Surpassing human-level performance on ImageNet classification,” arXiv:1502.01852, 2015.
+\bibitem{ioffe} “Batch normalization: Accelerating deep network training by reducing internal covariate shift,” arXiv:1502.03167, 2015.
+\bibitem{lin} “Network in network,” arXiv:1312.4400, 2013.
+\bibitem{dropout} “Dropout: A simple way to prevent neural networks from overfitting,” \emph{J. Mach. Learn. Res.}, vol. 15, pp. 1929--1958, 2014.
+\bibitem{adam} “Adam: A method for stochastic optimization,” arXiv:1412.6980, 2014.
+\end{thebibliography}
+\end{document}
+
