@@ -94,7 +94,6 @@ LIGHT = colors.HexColor("#edf3f7")
 LINE = colors.HexColor("#dce5eb")
 c = canvas.Canvas(str(PDF), pagesize=A4)
 c.setTitle("CNN kísérletek és a legjobb eddigi megoldás")
-c.setAuthor("Biebel Benedek")
 
 
 def para(text, y, size=10, leading=13.5, x=M, width=CW, color=INK, bold=False):
