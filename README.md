@@ -1,5 +1,7 @@
 # Városi objektumok azonosítása konvolúciós hálóval
 
+**Szerző: Biebel Benedek**
+
 A projekt ugyanannak a fizikai utcai objektumnak a képeit keresi vissza különböző kamerák felvételei közül. A kategória felismerése és az objektum azonosítása külön feladat: két azonos kategóriájú kép nem feltétlenül ugyanazt az objektumot mutatja.
 
 A kis CNN véletlen kezdősúlyokból tanul. Az osztályozási célfüggvény a tanítóobjektumokat különíti el; az ismeretlen objektumok visszakeresése a háló köztes jellemzővektorainak hasonlóságával történik. Előtanított súly és külső tanítóadat nem része az eljárásnak.
@@ -32,12 +34,12 @@ Az enyhe augmentáció kis, ismételhető javulást hozott. A lineáris embeddin
 | `paired_repro.py`, `experiment_sweep.py`, `linear_continuation.py` | Páros, automatikus és hosszabb továbbtanítás |
 | `retrieval_errors.py`, `metric_repair.py` | Hibaelemzés, mintavétel és metrikus tanulás |
 | `scripts/` | Notebooképítés, működési ellenőrzések és eredményösszefoglaló |
-| `offline/` | Helyi környezet leírása, csomaglisták és ellenőrzések |
+| `offline/` | Csomaglisták és környezetellenőrzések |
 | `data/`, `outputs/` | Eredeti adatok, mentett modellek és mérések |
 
-Az elméleti háttér a `THEORY_AND_PROJECT_PLAN.md`, a kutatási indoklás és a kísérletek részletei a `RESEARCH_AND_EXPERIMENTS.md` fájlban találhatók. A tananyagok az `elmelet/` és `gyakpeldak/` mappában külső oktatási források.
-
 ## Adatok és felosztás
+
+A versenyadatokat külön kell letölteni. A notebookok futtatása hozza létre az adatfelosztásokat, a méréseket és a modellfájlokat. Friss környezetben kapcsold be a tanítást azokban a notebookokban, amelyekhez még nincs mentett modell vagy eredmény.
 
 A [versenyadatok](https://www.kaggle.com/competitions/urban-elements-re-id-challenge-2026/data) a versenyszabályok elfogadása után érhetők el. A helyi elrendezés:
 
@@ -58,7 +60,7 @@ A kategóriacímkék egy objektumon belül eltérhetnek. A leggyakoribb kategór
 
 A helyi GPU-s mérések környezete Windows, NVIDIA GTX 1050 4 GB, ellenőrzött 572.16 illesztőprogram, Python 3.9.5, TensorFlow 2.10.1, Keras 2.10.0, CUDA 11.2.2 és cuDNN 8.1.0.77. A NumPy verziója 1.23.5, a pandasé 2.2.3, a matplotlibé 3.9.4, a Pillow-é 11.3.0. A pontos csomaglista az `offline/requirements-gpu-lock.txt` fájlban szerepel.
 
-A VS Code-ban a projektmappa megnyitása után a **GTX 1050 - TensorFlow 2.10 GPU** (`.venv-gpu`) kernel tartozik a helyi tanítási notebookokhoz. A cellák sorrendben egymás eredményeire épülnek. A GPU-környezet elkülönül a TensorFlow 2.15-ös CPU-s `.venv-offline` környezettől. A CUDA DLL-ek keresési útját a helyi környezet `sitecustomize.py` fájlja állítja be; a virtuális környezet puszta újralétrehozása ezt nem pótolja. A részletes leírás az `offline/GPU_UTMUTATO.md` fájlban található.
+A VS Code-ban a projektmappa megnyitása után a **GTX 1050 - TensorFlow 2.10 GPU** (`.venv-gpu`) kernel tartozik a helyi tanítási notebookokhoz. A cellák sorrendben egymás eredményeire épülnek. A GPU-környezet elkülönül a TensorFlow 2.15-ös CPU-s `.venv-offline` környezettől. A CUDA DLL-ek keresési útját a helyi környezet `sitecustomize.py` fájlja állítja be; a virtuális környezet puszta újralétrehozása ezt nem pótolja. Natív Windows alatt a CUDA 11.2 és a cuDNN 8.1 DLL-jeit elérhetővé kell tenni a kernel indításakor.
 
 ```powershell
 .\.venv-gpu\Scripts\python.exe offline/check_gpu.py
