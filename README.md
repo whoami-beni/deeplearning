@@ -138,6 +138,6 @@ A környezetek, CUDA-binárisok, adathalmazok és nagy modellfájlok helyi futta
 
 ## Nyilatkozat az AI használatáról
 
-A projekt során a ChatGPT-t használtam a kódban felmerülő hibák okának feltárásához és javításához, valamint a témához kapcsolódó internetes források kereséséhez és a szakirodalom áttekintéséhez. A dokumentáció elkészítésekor a megjelenés és a formázás kialakításához, illetve a megfogalmazás és a helyesírás javításához vettem igénybe. A GitHub-repozitóriumban a README tagolásához és Markdown-formázásához is használtam.
+A projekt során a ChatGPT-t használtam a kódban felmerülő hibák okának feltárásához és javításához, valamint a témához kapcsolódó internetes források kereséséhez és a szakirodalom áttekintéséhez. Az AI a projekt fájl- és mappaszerkezetének kialakításában, valamint a programokban előforduló hibakódok értelmezésében és kezelésében is segített. A dokumentáció elkészítésekor a megjelenés és a formázás kialakításához, illetve a megfogalmazás és a helyesírás javításához vettem igénybe. A GitHub-repozitóriumban a README tagolásához és Markdown-formázásához is használtam.
 
 Az AI-t a fejlesztés során konkrét hibák és kérdések megoldásához, a dokumentációban pedig szerkesztési és nyelvi segítségként használtam.
