@@ -135,3 +135,9 @@ A környezetek, CUDA-binárisok, adathalmazok és nagy modellfájlok helyi futta
 - **A kisebb módosításokat érdemes azonos kezdőmodellből, több seeddel mérni.** Az enyhe augmentáció mindhárom páros futásban hozott némi javulást, átlagosan 0,11 százalékpontot. A BatchNorm rögzítése, a kisebb tanulási ráta és a 96×96-os bemenetre váltás a vizsgált beállításokban csökkentette a validációs mAP-ot. A PK-mintavétel és a triplet-veszteség rövid próbájában a kezdőmodell maradt a legjobb. [Kísérleti összehasonlítások](13_final_test_evaluation.ipynb)
 - **A kameraállás sokat változtathat ugyanannak a tárgynak a megjelenésén.** Az egyik tesztpéldában a gyalogátkelőt jelző tábla elé három másik tábla került, a valódi pár pedig csak a 7. lett. A képes rangsorban látszik, milyen típusú hibát fed el egy átlagos pontszám. [Képes tesztpéldák](13_final_test_evaluation.ipynb)
 - **Az objektumazonosító szerinti felosztás tette mérhetővé az általánosítást.** A teszthalmaz objektumai különböznek a tanítás és a modellválasztás során látott objektumoktól. A végső modellen az első találat 57,47%-ban volt helyes, az első ötből legalább az egyik 79,20%-ban egyezett. Ez a különbség megmutatja, milyen gyakran található meg a megfelelő objektum néhány jelölt átnézésével akkor is, ha az első tipp hibás. [Végső teszt](13_final_test_evaluation.ipynb)
+
+## Nyilatkozat az AI használatáról
+
+A projekt során a ChatGPT-t használtam a kódban felmerülő hibák okának feltárásához és javításához, valamint a témához kapcsolódó internetes források kereséséhez és a szakirodalom áttekintéséhez. A dokumentáció elkészítésekor a megjelenés és a formázás kialakításához, illetve a megfogalmazás és a helyesírás javításához vettem igénybe.
+
+Az AI-t a fejlesztés során konkrét hibák és kérdések megoldásához, a dokumentációban pedig szerkesztési és nyelvi segítségként használtam.
